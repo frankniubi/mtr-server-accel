@@ -1,0 +1,31 @@
+# Gradle / Fabric Loom / Java
+.gradle/
+build/
+run/
+out/
+classes/
+logs/
+*.class
+*.log
+
+# Keep Gradle wrapper jar only
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# IDE & OS
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "ai.frankrail.mtrserveraccel.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"refmap": "mtrserveraccel.refmap.json",
+	"server": [
+		"BlockWithEntityMixin",
+		"RailSchemaMixin",
+		"RailMixin",
+		"SimulatorMixin",
+		"VehicleExtraDataInvoker",
+		"VehiclePositionMixin",
+		"VehicleMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

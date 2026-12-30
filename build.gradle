@@ -1,0 +1,39 @@
+plugins {
+	id "fabric-loom" version "1.9-SNAPSHOT"
+}
+
+version = "0.1.0"
+group = "ai.frankrail"
+base { archivesName = "mtr-server-accel" }
+
+final String fabricApiVersion = "0.92.0+1.20.1"
+final File mtrJar = file("../dist/MTR-fabric-4.0.5+1.20.1-route-sign-20261009-232058.jar")
+
+loom {
+	mixin { defaultRefmapName = "mtrserveraccel.refmap.json" }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:1.20.1"
+	mappings "net.fabricmc:yarn:1.20.1+build.10:v2"
+	modImplementation "net.fabricmc:fabric-loader:0.19.5"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+	modCompileOnly files(mtrJar)
+	compileOnly "com.google.code.findbugs:jsr305:3.0.2"
+	compileOnly "org.jetbrains:annotations:24.0.0"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_17
+	targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 17
+	options.encoding = "UTF-8"
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") { expand "version": project.version }
+}

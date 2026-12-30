@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "mtrserveraccel",
+	"version": "${version}",
+	"name": "MTR Server Accel",
+	"description": "Pure server-side hot-path optimizations for MTR 4.0.5 (no-op BlockEntity ticker culling, zero-alloc TSC rail/signal/vehicle simulation).",
+	"authors": ["FrankRailAI"],
+	"environment": "server",
+	"entrypoints": {
+		"server": [
+			"ai.frankrail.mtrserveraccel.MtrServerAccel"
+		]
+	},
+	"mixins": [
+		"mtrserveraccel.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.20.1",
+		"mtr": ">=4.0.0"
+	}
+}
